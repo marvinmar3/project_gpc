@@ -7,9 +7,9 @@
  * mini-película de 2 minutos con estructuras de datos
  * 
  * compilación:
- * mac:     gcc plankton_final.c -o plankton -framework OpenGL -framework GLUT
- * linux:   gcc plankton_final.c -o plankton -lGL -lGLU -lglut -lm
- * windows: gcc plankton_final.c -o plankton.exe -lopengl32 -lglu32 -lfreeglut
+ * mac:     gcc plankton1_.c -o plankton1_ -framework OpenGL -framework GLUT
+ * linux:   gcc plankton1_.c -o plankton1_ -lGL -lGLU -lglut -lm
+ * windows: gcc plankton1_.c -o plankton1_.exe -lopengl32 -lglu32 -lfreeglut
  * 
  * controles:
  *   1-5     - cambiar animación
@@ -594,7 +594,7 @@ void dibujarPlankton() {
         if (ojoEntrecerrado > 0.01f) {
             glColor3fv(PLANKTON_VERDE);
             float parpadoY = 29 - ojoEntrecerrado * 35;
-            dibujarRectangulo(-40, parpadoY, 80, 40);
+            dibujarRectangulo(-40, parpadoY, 80, 12);
             glColor3fv(CONTORNO_NEGRO);
             glLineWidth(3.0f);
             glBegin(GL_LINES);
@@ -1266,7 +1266,6 @@ void dibujarEscenaLaboratorio() {
     
 }
 
-//dibujar escena en oficina del dr marin
 // dibujar escena en oficina del dr marin
 void dibujarEscenaOficia() {
     // ========== PAREDES CON PERSPECTIVA ==========
@@ -1879,7 +1878,7 @@ void mostrar() {
     
     // información en pantalla
     glColor3f(1.0f, 1.0f, 1.0f);
-    dibujarTexto(-430, 300, "EL ROBO DE LA FORMULA RECURSIVA", GLUT_BITMAP_HELVETICA_18);
+    dibujarTexto(-430, 300, "EL ROBO DE LA FORMULA PARA PASAR EDD", GLUT_BITMAP_HELVETICA_18);
     
     //barra de progreso
     if(modoAutomatico){
@@ -2105,12 +2104,11 @@ void inicializarHistoria() {
     // - Escena 2 (LABORATORIO): Laboratorio de robótica (aquí está el cubículo del Dr. Marín)
     // - Escena 3 (OFICINA): Oficina del Dr. Marín (DENTRO del laboratorio)
     
-    // ========== ACTO 1: EL PLAN EN EL PASILLO (0-30s) ==========
     
     // Escena inicial - Plankton entra caminando
     agregarEvento(&eventoInicio, crearEvento(
         0.0f, 5.0f, 1, 1,
-        "Facultad de Ingenieria. Plankton ha reprobado 47 veces...",
+        "Facultad de Ingenieria. Plankton ha reprobado 47 veces EDD...",
         -400.0f, -50.0f,      // Plankton empieza muy a la izquierda
         -250.0f, 50.0f        // Karen adelante esperando
     ));
@@ -2155,7 +2153,7 @@ void inicializarHistoria() {
         300.0f, 50.0f        // Karen lo sigue
     ));
     
-    // ========== ACTO 2: INFILTRACIÓN AL LABORATORIO (30-60s) ==========
+    // ========== ACTO 2: INFILTRACIÓN AL LABORATORIO 
     
     // Llegan al laboratorio - entran caminando
     agregarEvento(&eventoInicio, crearEvento(
